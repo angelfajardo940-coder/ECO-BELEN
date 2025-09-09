@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ECO-BELÉN | Periódico Escolar</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f5f7fa;
+      color: #333;
+      line-height: 1.6;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)),
+                  url('https://picsum.photos/1600/800?random=12') center/cover no-repeat;
+      color: white;
+      padding: 6rem 2rem;
+      text-align: center;
+    }
+    .hero h1 { font-size: 3rem; }
+    .hero p { font-size: 1.2rem; max-width: 700px; margin: 1rem auto; }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: center;
+      background: #2e7d32;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin: 0 1.5rem;
+      font-weight: bold;
+    }
+    nav a:hover { color: #ffeb3b; }
+
+    /* SECCIONES */
+    main { max-width: 1000px; margin: 2rem auto; padding: 1rem; }
+    section h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #1b5e20;
+      border-left: 6px solid #4caf50;
+      padding-left: 10px;
+    }
+    article { margin-bottom: 2rem; background: white; padding: 1rem; border-radius: 10px; }
+    article h3 { color: #2e7d32; }
+    article img { max-width: 100%; border-radius: 10px; margin: 1rem 0; }
+
+    /* BOTÓN */
+    .btn {
+      display: inline-block;
+      background: #2e7d32;
+      color: white;
+      padding: 0.7rem 1.5rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    .btn:hover { background: #43a047; }
+
+    /* SERIES ANTERIORES */
+    .anteriores {
+      text-align: center;
+      margin-top: 3rem;
+      padding: 2rem;
+      background: #e8f5e9;
+      border-radius: 10px;
+    }
+
+    /* QUIENES SOMOS */
+    .quienes {
+      margin-top: 3rem;
+      background: url('https://picsum.photos/1200/600?random=9') center/cover no-repeat;
+      color: white;
+      padding: 4rem 2rem;
+      border-radius: 10px;
+      position: relative;
+    }
+    .quienes::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; width: 100%; height: 100%;
+      background: rgba(0,0,0,0.6);
+      border-radius: 10px;
+    }
+    .quienes-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      max-width: 800px;
+      margin: auto;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #1b5e20;
+      color: white;
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: 2rem;
+    }
+    footer .social a {
+      margin: 0 10px;
+      font-size: 1.5rem;
+      color: white;
+    }
+    footer .social a:hover { color: #ffeb3b; }
+
+    /* --- EDITORIAL DISEÑO ESPECIAL --- */
+    .editorial {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      margin-bottom: 3rem;
+    }
+
+    .editorial-texto {
+      flex: 2;
+      font-size: 1.05rem;
+      color: #444;
+      line-height: 1.8;
+    }
+
+    .editorial-texto h3 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #2e7d32;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .editorial-texto p {
+      text-align: justify;
+      font-size: 1.1rem;
+      font-family: "Georgia", serif;
+    }
+
+    .editorial-img {
+      flex: 1;
+    }
+
+    .editorial-img img {
+      width: 100%;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      transition: transform 0.3s ease;
+    }
+
+    .editorial-img img:hover {
+      transform: scale(1.05);
+    }
+
+    @media (max-width: 768px) {
+      .editorial { flex-direction: column; }
+      .editorial-img { margin-top: 1rem; }
+    }
+    .editorial-extra {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+.editorial-extra img {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+  </style>
+</head>
+<body>
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Bienvenido a ECO-BELÉN</h1>
+    <p>Te presentamos la nueva serie más reciente de nuestro periódico escolar, donde encontrarás Cultura, Deporte, Opiniones y mucho más.</p>
+  </section>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#editorial">Editorial</a>
+    <a href="#ambiental">Ambiental</a>
+    <a href="#academico">Académico</a>
+    <a href="#deportes">Deportes</a>
+    <a href="#cultura">Cultura</a>
+    <a href="#opinion">Opiniones</a>
+    <a href="#entretenimiento">Entretenimiento</a>
+    <a href="#quienes">Quiénes Somos</a>
+  </nav>
+
+  <main>
+    <!-- EDITORIAL -->
+   <!-- EDITORIAL -->
+<section id="editorial">
+  <h2> Editorial</h2>
+  <article class="editorial">
+    <div class="editorial-texto">
+      <h3>Tu voz, nuestra inspiración</h3>
+      <p>
+        Querida comunidad escolar:<br><br>
+        Con mucha alegría presentamos esta nueva edición de nuestro periódico, que viene cargada de novedades y espacios para todos ustedes. 
+        A partir de hoy, abrimos un lugar especial donde compartiremos las producciones hechas por nuestros propios estudiantes.<br><br>
+        La creatividad que nace en nuestras aulas merece ser leída y apreciada por todos, por eso queremos que este periódico sea la voz y 
+        el reflejo de nuestra comunidad.<br><br>
+        En esta ocasión, encontrarán un hermoso poema que nos regala la sensibilidad de uno de nuestros compañeros. Pero no solo serán poemas: 
+        también publicaremos cuentos, relatos, ensayos, caricaturas, dibujos o cualquier creación artística o literaria que quieran mostrar.<br><br>
+        Además, para cerrar con un toque especial esta edición, en la última página hemos preparado una sorpresa: nuestro Horóscopo Escolar. 
+        Allí encontrarás mensajes divertidos y motivadores según tu signo, con un aire muy estudiantil. <br><br>
+        ¿Quieres saber qué dice el destino para tu signo?<br>
+        ¡No olvides ir hasta la última hoja y descubrirlo!
+      </p>
+    </div>
+    <div class="editorial-img">
+      <img src="./Imagenes/30 de agosto, 2025/editorial.1.png" alt="Imagen Editorial">
+    </div>
+  </article>
+
+  <!-- Imagen extra: Mapa conceptual -->
+  <div class="editorial-extra">
+    <img src="./Imagenes/30 de agosto, 2025/mapa-conceptual.png" alt="Mapa conceptual del editorial">
+  </div>
+</section>
+
+
+    <!-- AMBIENTAL -->
+    <section id="ambiental">
+      <h2>🌱 Ambiental</h2>
+      <article>
+        <h3>Raíces de historia</h3>
+        <img src="img/arboles.jpg" alt="Árboles del colegio">
+        <p>[Texto del artículo sobre los árboles]</p>
+      </article>
+      <article>
+        <h3>Cuidado de mascotas</h3>
+        <img src="img/mascotas.jpg" alt="Mascotas del colegio">
+        <p>[Texto del artículo de mascotas]</p>
+      </article>
+    </section>
+
+    <!-- ACADÉMICO -->
+    <section id="academico">
+      <h2> Académico</h2>
+      <article>
+        <h3>Pruebas Saber 11°</h3>
+        <img src="img/saber11.jpg" alt="Pruebas Saber">
+        <p>[Texto sobre Saber 11]</p>
+      </article>
+      <article>
+        <h3>Entrega de boletines</h3>
+        <img src="img/boletines.jpg" alt="Entrega de boletines">
+        <p>[Texto sobre boletines]</p>
+      </article>
+    </section>
+
+    <!-- DEPORTES -->
+    <section id="deportes">
+      <h2> Deportes</h2>
+      <article>
+        <h3>Intercolegiados Balonmano</h3>
+        <img src="img/balonmano.jpg" alt="Equipo de balonmano">
+        <p>[Texto del torneo]</p>
+      </article>
+      <article>
+        <h3>Interclases</h3>
+        <img src="img/interclases.jpg" alt="Interclases">
+        <p>[Texto sobre interclases]</p>
+      </article>
+    </section>
+
+    <!-- CULTURA -->
+    <section id="cultura">
+      <h2> Cultura</h2>
+      <article>
+        <h3>Izada de bandera</h3>
+        <img src="img/bandera.jpg" alt="Izada de bandera">
+        <p>[Texto sobre Batalla de Boyacá]</p>
+      </article>
+      <article>
+        <h3>Unidos en la fe</h3>
+        <img src="img/fe.jpg" alt="Bendición">
+        <p>[Texto sobre la fe]</p>
+      </article>
+    </section>
+
+    <!-- OPINIONES -->
+    <section id="opinion">
+      <h2> Opiniones</h2>
+      <article>
+        <h3>Hay que aprender matemáticas</h3>
+        <img src="img/matematicas.jpg" alt="Matemáticas">
+        <p>[Texto de la opinión]</p>
+      </article>
+    </section>
+
+    <!-- ENTRETENIMIENTO -->
+    <section id="entretenimiento">
+      <h2>🎉 Entretenimiento</h2>
+      <article>
+        <h3>Poema: Maquillaje</h3>
+        <img src="img/poema.jpg" alt="Poema Maquillaje">
+        <p>[Texto del poema]</p>
+      </article>
+      <article>
+        <h3>Horóscopo escolar</h3>
+        <img src="img/horoscopo.jpg" alt="Horóscopo escolar">
+        <p>[Texto del horóscopo]</p>
+      </article>
+    </section>
+
+    <!-- SERIES ANTERIORES -->
+    <section class="anteriores">
+      <h2> Series Anteriores</h2>
+      <p>Consulta las ediciones anteriores de ECO-BELÉN y revive los mejores momentos.</p>
+      <a href="series-anteriores.html" class="btn">Ver series anteriores</a>
+    </section>
+  </main>
+
+  <!-- QUIENES SOMOS -->
+  <section id="quienes" class="quienes">
+    <div class="quienes-content">
+      <h2> ¿Quiénes Somos?</h2>
+      <p>Somos estudiantes y docentes de la Institución Educativa Belén, comprometidos con la creación de un espacio informativo, cultural y recreativo. ECO-BELÉN nació con el propósito de dar voz a nuestra comunidad educativa.</p>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2025 ECO-BELÉN | Institución Educativa Belén</p>
+    <div class="social">
+      <a href="https://www.facebook.com" target="_blank"><i class="fab fa-facebook-f"></i></a>
+      <a href="https://www.tiktok.com" target="_blank"><i class="fab fa-tiktok"></i></a>
+      <a href="https://www.youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+</body>
+</html>
